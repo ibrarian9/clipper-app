@@ -24,7 +24,7 @@
 1. **URL YouTube** satu episode podcast edukasi.
 2. **Konfigurasi opsional di notebook**: bahasa transkripsi (default auto/ID), target jumlah klip (default `3`), rentang durasi klip (default `35–60` detik).
 3. **Kredensial & Aset Eksternal** (tidak pernah di-commit):
-   - `GEMINI_API_KEY` melalui **Colab Secrets**.
+   - `ROUTER9_API_KEY` (atau fallback `GEMINI_API_KEY`) melalui **Colab Secrets**.
    - `cookies.txt` di `/content/drive/MyDrive/PodcastClipper/cookies.txt`.
    - Aset font & SFX di `/content/drive/MyDrive/PodcastClipper/assets/`.
 
@@ -45,7 +45,7 @@ Disimpan di `/content/drive/MyDrive/PodcastClipper/output/<video_id>_<YYYYMMDD>/
 ### In-Scope
 - Download video YouTube via `yt-dlp` menggunakan `cookies.txt`.
 - Transkripsi & forced alignment word-level menggunakan `WhisperX large-v3`.
-- Kurasi 3 momen edukasi paling menarik + ekstraksi data callout & caption melalui `Gemini API` dengan schema Pydantic.
+- Kurasi 3 momen edukasi paling menarik + ekstraksi data callout & caption melalui `9Router API` (`ag/gemini-3.8-flash`, OpenAI-compatible) dengan schema Pydantic.
 - Auto-crop 9:16 berbasis `MediaPipe` dengan EMA smoothing dan penguncian 30 FPS konstan.
 - Template Remotion modular (React/TS) dengan preview lokal menggunakan dummy data.
 - Render headless di Colab menggunakan Remotion (`--gl=swangle`) dan caching `node_modules.tar.gz` di Drive.

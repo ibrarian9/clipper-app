@@ -4,7 +4,7 @@ Pipeline otomatis untuk mengubah video podcast edukasi YouTube panjang menjadi k
 
 ## Arsitektur Ringkas
 - **Laptop Lokal + GitHub**: pengembangan & preview template Remotion (`remotion-project/`) serta penyimpanan notebook (`colab/podcast_clipper.ipynb`).
-- **Google Colab Pro (GPU T4)**: eksekusi pipeline end-to-end (`yt-dlp` → `WhisperX large-v3` → `Gemini 2.5 Flash` → `MediaPipe` auto-crop → `Remotion --gl=swangle`) sepenuhnya di disk lokal VM `/content/work/`.
+- **Google Colab Pro (GPU T4)**: eksekusi pipeline end-to-end (`yt-dlp` → `WhisperX large-v3` → `9Router API / ag/gemini-3.8-flash` → `MediaPipe` auto-crop → `Remotion --gl=swangle`) sepenuhnya di disk lokal VM `/content/work/`.
 - **Google Drive (`/content/drive/MyDrive/PodcastClipper/`)**: penyimpanan permanen `cookies.txt`, cache `node_modules.tar.gz`, dan folder `output/`.
 
 Dokumentasi detail: [docs/PRD.md](docs/PRD.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/TASKS.md](docs/TASKS.md).
@@ -64,9 +64,9 @@ npx remotion render src/index.ts PodcastClip out/test_dummy.mp4 \
 
 ## 3. Setup Kredensial & Google Drive (Sekali Saja)
 
-1. **`GEMINI_API_KEY` di Colab Secrets** *(wajib)*:
+1. **`ROUTER9_API_KEY` di Colab Secrets** *(wajib)*:
    - Klik ikon kunci (**Secrets**) di sidebar kiri Google Colab.
-   - Tambahkan secret baru bernama `GEMINI_API_KEY` dengan API key dari Google AI Studio.
+   - Tambahkan secret baru bernama `ROUTER9_API_KEY` berisi API key dari dashboard 9Router Anda (`https://herbalcarebytasya.my.id/`). *(Nama lama `GEMINI_API_KEY` juga tetap didukung sebagai fallback.)*
    - Aktifkan toggle **Notebook access** untuk notebook ini.
 2. **`cookies.txt` di Google Drive** *(wajib/sangat disarankan karena IP Colab sering diblokir YouTube tanpa cookies)*:
    - Cara export resmi agar cookies tidak cepat kadaluarsa (wiki `yt-dlp`):
@@ -89,8 +89,8 @@ npx remotion render src/index.ts PodcastClip out/test_dummy.mp4 \
 2. Pada form **Cell 1**:
    - Isi `YOUTUBE_URL` dengan link episode podcast target.
    - Pastikan `REPO_URL` menunjuk ke repo GitHub Anda (cukup diatur sekali lalu simpan notebook).
-   - Atur `MAX_CLIPS` (default `3`) dan `LANGUAGE` (default `id`).
-3. Jalankan **Runtime → Run all** *(atau jalankan Cell 1–4 terlebih dahulu untuk meninjau hasil kurasi Gemini, lalu lanjut jalankan Cell 5)*.
+   - Atur `MAX_CLIPS` (default `3`), `LANGUAGE` (default `id`), `API_BASE_URL` (default `https://herbalcarebytasya.my.id/v1`), dan `LLM_MODEL` (default `ag/gemini-3.8-flash`).
+3. Jalankan **Runtime → Run all** *(atau jalankan Cell 1–4 terlebih dahulu untuk meninjau hasil kurasi AI, lalu lanjut jalankan Cell 5)*.
 4. Ambil hasil akhir di Google Drive:
    ```text
    /content/drive/MyDrive/PodcastClipper/output/<YYYYMMDD>_<video_id>/
