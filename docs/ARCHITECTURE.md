@@ -14,7 +14,7 @@
 flowchart TD
     A["Input: YouTube URL + Colab Secrets + GDrive cookies.txt"] --> B["1. yt-dlp Download -> /content/work/source.mp4"]
     B --> C["2. WhisperX large-v3 (GPU T4) -> /content/work/transcript_words.json"]
-    C --> D["3. 9Router API (ag/gemini-2.5-flash via openai SDK + Pydantic) -> /content/work/curated_clips.json"]
+    C --> D["3. 9Router API (Gemini-Web/gemini-2.5-flash via openai SDK + Pydantic) -> /content/work/curated_clips.json"]
     D --> E["4. MediaPipe Auto-Crop (EMA 0.08 + Split-Screen 2 Wajah) + FFmpeg CFR 30fps -> clip_cropped.mp4"]
     E --> F["5. Props Builder (timestamp relatif 0.0 + durasi ffprobe) -> /content/work/props_{clip_id}.json"]
     F --> G["6. Remotion Render (src/index.ts PodcastClip --gl=swangle --concurrency=4) -> {clip_id}.mp4 + _caption.txt"]
@@ -31,7 +31,7 @@ flowchart TD
    - Unduh video terbaik maks 1080p MP4 ke `/content/work/source.mp4` memakai salinan lokal `/content/work/cookies.txt` (fallback tanpa cookies + peringatan jika belum ada).
    - Jalankan `whisperx` `large-v3` di GPU T4 (`compute_type="float16"`) lalu forced alignment (wav2vec2) untuk mendapatkan timestamp presisi per kata -> `/content/work/transcript_words.json`, lalu bersihkan VRAM GPU (`torch.cuda.empty_cache()`).
 3. **Kurasi AI (`9Router API` OpenAI-compatible + Pydantic) (Cell 4)**:
-   - Ambil `ROUTER9_API_KEY` (atau fallback `GEMINI_API_KEY`) dari `google.colab.userdata`, lalu panggil endpoint `https://herbalcarebytasya.my.id/v1` menggunakan SDK `openai` dengan model `ag/gemini-2.5-flash` dan validasi Pydantic `CurationPlan` (berjenjang `chat.completions.parse` -> `json_object` -> ekstraksi JSON ketat).
+   - Ambil `ROUTER9_API_KEY` (atau fallback `GEMINI_API_KEY`) dari `google.colab.userdata`, lalu panggil endpoint `https://herbalcarebytasya.my.id/v1` menggunakan SDK `openai` dengan model `Gemini-Web/gemini-2.5-flash` dan validasi Pydantic `CurationPlan` (berjenjang `chat.completions.parse` -> `json_object` -> ekstraksi JSON ketat).
    - Output tervalidasi otomatis: hingga `MAX_CLIPS` klip (35–60 detik), `clip_id`, `start`/`end`, `hook_title`, `topic_tag`, `caption_sosmed`, dan 2–4 `cues` (`stat`, `callout`, `bullet`) berjeda minimal 10 detik dan tidak menabrak 3.5 detik awal -> `/content/work/curated_clips.json`.
 4. **Auto-Crop & Lock 30 FPS (`MediaPipe` + EMA + Split-Screen + `FFmpeg`) (Cell 5)**:
    - Potong segmen klip & kunci ke **30 FPS CFR** (`-r 30 -vsync cfr`, deteksi otomatis `h264_nvenc` dengan fallback `libx264`).
@@ -93,7 +93,7 @@ podcast-clipper/
 │   └── public/clip_cropped.mp4 # Video klip aktif 9:16 30fps
 ├── source.mp4                  # Video asli maks 1080p dari yt-dlp
 ├── transcript_words.json       # Output WhisperX large-v3 word-level + segments
-├── curated_clips.json          # Output kurasi 9Router / ag/gemini-2.5-flash (Pydantic)
+├── curated_clips.json          # Output kurasi 9Router / Gemini-Web/gemini-2.5-flash (Pydantic)
 ├── props_clip_0{1..3}.json     # Props Remotion per klip (relatif 0.0s)
 ├── clip_0{1..3}.mp4            # Hasil render final sebelum disalin ke Drive
 └── clip_0{1..3}_caption.txt
