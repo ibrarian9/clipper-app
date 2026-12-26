@@ -68,13 +68,16 @@ npx remotion render src/index.ts PodcastClip out/test_dummy.mp4 \
    - Klik ikon kunci (**Secrets**) di sidebar kiri Google Colab.
    - Tambahkan secret baru bernama `GEMINI_API_KEY` dengan API key dari Google AI Studio.
    - Aktifkan toggle **Notebook access** untuk notebook ini.
-2. **`cookies.txt` di Google Drive** *(sangat disarankan untuk menghindari bot-check YouTube)*:
-   - Export cookies YouTube dalam format Netscape `cookies.txt`.
+2. **`cookies.txt` di Google Drive** *(wajib/sangat disarankan karena IP Colab sering diblokir YouTube tanpa cookies)*:
+   - Cara export resmi agar cookies tidak cepat kadaluarsa (wiki `yt-dlp`):
+     1. Buka jendela **Incognito/Private** baru → login ke YouTube.
+     2. Di tab yang sama, buka `https://www.youtube.com/robots.txt` (pastikan hanya ada 1 tab ini).
+     3. Export cookies `youtube.com` format Netscape (`cookies.txt`) via ekstensi browser (mis. *Get cookies.txt LOCALLY*), lalu **tutup jendela Incognito**.
    - Unggah ke Google Drive di lokasi:
      ```text
      /content/drive/MyDrive/PodcastClipper/cookies.txt
      ```
-   - Jika belum diunggah, pipeline tetap berjalan dengan peringatan fallback tanpa cookies.
+   - *Alternatif fallback*: Anda juga bisa mengisi `YOUTUBE_URL` dengan path file `.mp4` yang sudah diunggah ke Google Drive (mis. `/content/drive/MyDrive/PodcastClipper/podcast.mp4`).
 3. **Cache `node_modules.tar.gz`** *(otomatis)*:
    - Pada eksekusi pertama, Cell 2 otomatis memasang paket + Chrome Headless Shell lalu menyimpan arsip `/content/drive/MyDrive/PodcastClipper/node_modules.tar.gz`. Sesi berikutnya langsung mengekstrak cache ini dalam hitungan detik.
 
