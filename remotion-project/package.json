@@ -1,0 +1,23 @@
+{
+  "name": "podcast-clipper-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Remotion v4 vertical motion-graphic template for educational podcast clips",
+  "scripts": {
+    "dev": "remotion studio",
+    "studio": "remotion studio",
+    "render": "remotion render PodcastClip out/clip.mp4",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "typescript": "^5.7.3"
+  }
+}

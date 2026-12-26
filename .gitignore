@@ -1,0 +1,50 @@
+# Dependencies
+node_modules/
+
+# Video, audio, and rendered media outputs
+*.mp4
+*.mkv
+*.webm
+*.mov
+*.avi
+*.wav
+*.mp3
+*.m4a
+remotion-project/out/
+remotion-project/public/clips/
+
+# Secrets & cookies
+cookies.txt
+*cookies*.txt
+.env
+.env.*
+
+# Build & Remotion caches
+dist/
+build/
+.remotion/
+.cache/
+
+# Archives & Colab/runtime temp files
+*.tar.gz
+*.zip
+*.part
+*.ytdl
+*.tmp
+*.temp
+*.log
+work/
+tmp/
+
+# Python & Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
