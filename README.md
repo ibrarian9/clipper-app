@@ -4,7 +4,7 @@ Pipeline otomatis untuk mengubah video podcast edukasi YouTube panjang menjadi k
 
 ## Arsitektur Ringkas
 - **Laptop Lokal + GitHub**: pengembangan & preview template Remotion (`remotion-project/`) serta penyimpanan notebook (`colab/podcast_clipper.ipynb`).
-- **Google Colab Pro (GPU T4)**: eksekusi pipeline end-to-end (`yt-dlp` → `WhisperX large-v3` → `9Router API / ag/gemini-3.8-flash` → `MediaPipe` auto-crop → `Remotion --gl=swangle`) sepenuhnya di disk lokal VM `/content/work/`.
+- **Google Colab Pro (GPU T4)**: eksekusi pipeline end-to-end (`yt-dlp` → `WhisperX large-v3` → `9Router API / ag/gemini-2.5-flash` → `MediaPipe` auto-crop → `Remotion --gl=swangle`) sepenuhnya di disk lokal VM `/content/work/`.
 - **Google Drive (`/content/drive/MyDrive/PodcastClipper/`)**: penyimpanan permanen `cookies.txt`, cache `node_modules.tar.gz`, dan folder `output/`.
 
 Dokumentasi detail: [docs/PRD.md](docs/PRD.md) · [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) · [docs/TASKS.md](docs/TASKS.md).
@@ -89,7 +89,7 @@ npx remotion render src/index.ts PodcastClip out/test_dummy.mp4 \
 2. Pada form **Cell 1**:
    - Isi `YOUTUBE_URL` dengan link episode podcast target.
    - Pastikan `REPO_URL` menunjuk ke repo GitHub Anda (cukup diatur sekali lalu simpan notebook).
-   - Atur `MAX_CLIPS` (default `3`), `LANGUAGE` (default `id`), `API_BASE_URL` (default `https://herbalcarebytasya.my.id/v1`), dan `LLM_MODEL` (default `ag/gemini-3.8-flash`).
+   - Atur `MAX_CLIPS` (default `3`), `LANGUAGE` (default `id`), `API_BASE_URL` (default `https://herbalcarebytasya.my.id/v1`), dan `LLM_MODEL` (default `ag/gemini-2.5-flash`).
 3. Jalankan **Runtime → Run all** *(atau jalankan Cell 1–4 terlebih dahulu untuk meninjau hasil kurasi AI, lalu lanjut jalankan Cell 5)*.
 4. Ambil hasil akhir di Google Drive:
    ```text

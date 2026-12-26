@@ -45,7 +45,7 @@ Disimpan di `/content/drive/MyDrive/PodcastClipper/output/<video_id>_<YYYYMMDD>/
 ### In-Scope
 - Download video YouTube via `yt-dlp` menggunakan `cookies.txt`.
 - Transkripsi & forced alignment word-level menggunakan `WhisperX large-v3`.
-- Kurasi 3 momen edukasi paling menarik + ekstraksi data callout & caption melalui `9Router API` (`ag/gemini-3.8-flash`, OpenAI-compatible) dengan schema Pydantic.
+- Kurasi 3 momen edukasi paling menarik + ekstraksi data callout & caption melalui `9Router API` (`ag/gemini-2.5-flash`, OpenAI-compatible) dengan schema Pydantic.
 - Auto-crop 9:16 berbasis `MediaPipe` dengan EMA smoothing dan penguncian 30 FPS konstan.
 - Template Remotion modular (React/TS) dengan preview lokal menggunakan dummy data.
 - Render headless di Colab menggunakan Remotion (`--gl=swangle`) dan caching `node_modules.tar.gz` di Drive.
